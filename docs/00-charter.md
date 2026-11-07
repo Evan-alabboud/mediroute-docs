@@ -71,9 +71,9 @@
 
 | Студент | Роли | Зона ответственности |
 |---|---|---|
-| Студент 1 | **Backend-разработчик**, **Database Engineer**, DevOps | ASP.NET Core Web API, EF Core, схема БД, Docker, CI |
+| Студент 1 | **Backend-разработчик**, **Database Engineer**, DevOps, **Project Manager** | ASP.NET Core Web API, EF Core, схема БД, Docker, CI, координация команды, roadmap, Kanban |
 | Студент 2 | **Frontend-разработчик**, UX/UI-дизайнер | React + TypeScript, интерфейс, дизайн-система |
-| Студент 3 | **Project Manager**, **Системный аналитик**, **Бизнес-аналитик** | Roadmap, use cases, ERD, контракты, Kanban, защита |
+| Студент 3 | **Системный аналитик**, **Бизнес-аналитик** | Use cases, ERD, контракты, анализ требований, документация |
 
 Роли совмещаются — каждый участник отвечает за свою зону, но
 участвует в обсуждении архитектуры.
