@@ -7,9 +7,9 @@
 
 | Студент | Роли | Ответственность |
 |---|---|---|
-| Студент 1 | **Backend-разработчик**, **Database Engineer**, DevOps | ASP.NET Core Web API, EF Core, PostgreSQL, Docker, CI |
-| Студент 2 | **Frontend-разработчик**, UX/UI | React + TypeScript, интерфейс, дизайн-система |
-| Студент 3 | **Project Manager**, **Системный аналитик**, **Бизнес-аналитик** | Roadmap, use cases, ERD, контракты, Kanban, защита |
+| **Альабуд Иван** | Backend-разработчик, Database Engineer, DevOps, **Project Manager** | ASP.NET Core Web API, EF Core, PostgreSQL, Docker, CI, координация команды, roadmap, Kanban |
+| **Жаухари Сами** | Frontend-разработчик, UX/UI-дизайнер | React + TypeScript, интерфейс, дизайн-система |
+| **Гурра Язан** | Системный аналитик, Бизнес-аналитик | Use cases, ERD, контракты, анализ требований, документация |
 
 ## Технологический стек
 
