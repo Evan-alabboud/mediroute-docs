@@ -24,10 +24,10 @@
 ## Документация
 
 - [Устав проекта](docs/00-charter.md)
-- [Сценарии использования](docs/01-use-cases.md)
-- [ERD — диаграмма сущностей](docs/02-erd.md)
-- [API-контракты](docs/03-api-contracts.md)
-- [Дорожная карта](docs/04-roadmap.md)
+- [Сценарии использования](docs/01-use-cases.md) *(в работе)*
+- [ERD — диаграмма сущностей](docs/02-erd.md) *(в работе)*
+- [API-контракты](docs/03-api-contracts.md) *(в работе)*
+- [Дорожная карта](docs/04-roadmap.md) *(в работе)*
 
 ## Disclaimer
 
