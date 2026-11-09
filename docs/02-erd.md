@@ -11,7 +11,7 @@
 ---
 
 ## 1. Диаграмма (Mermaid)
-
+> Тема диаграммы: neutral (для корректного рендеринга на тёмных темах)
 ```mermaid
 %%{init: {'theme':'neutral', 'themeVariables': { 'fontSize': '13px', 'fontFamily': 'Segoe UI, sans-serif' }}}%%
 erDiagram
