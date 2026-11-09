@@ -9,7 +9,7 @@
 | Задача | Владелец | Статус | Sprint | Ссылка |
 |---|---|---|---|---|
 | Инициализация solution (4 проекта) | Альабуд Иван | Done | 0 | commit |
-| Docker-compose для Postgres | Альабуд Иван | Todo | 0 | — |
+| Docker-compose для Postgres | Альабуд Иван | Done | 0 | docker-compose.yml |
 | Инициализация Vite + React + Mantine | Жаухари Сами | Done | 0 | commit |
 | Устав проекта | Гурра Язан | Done | 0 | 00-charter.md |
 | Use cases | Гурра Язан | Done | 0 | 01-use-cases.md |
@@ -18,6 +18,7 @@
 | Roadmap | Альабуд Иван | Done | 0 | 04-roadmap.md |
 | README с инструкцией запуска | Альабуд Иван | Todo | 0 | — |
 | GitHub-репозитории созданы | Альабуд Иван | Todo | 0 | — |
+| Hello-World baseline (API + Frontend + DB) | Альабуд Иван | Done | 0 | commits |
 
 ## Sprint 1 — Фундамент домена (M1)
 
