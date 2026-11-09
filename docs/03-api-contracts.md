@@ -704,21 +704,80 @@ Webhook для Telegram Bot API.
 
 ---
 
-## 15. Матрица доступа
+## 15. Матрица доступа (полная)
 
-| Endpoint | Admin | Dispatcher | Doctor | Courier | Public |
+Легенда: ✔ — доступ разрешён; — (пусто) — доступ запрещён.
+
+| Endpoint | Public | Admin | Dispatcher | Doctor | Courier |
 |---|---|---|---|---|---|
-| POST /api/auth/login |  |  |  |  | ✔ |
-| GET /api/hospitals | ✔ | ✔ | ✔ | ✔ |  |
-| POST /api/hospitals | ✔ |  |  |  |  |
-| POST /api/blood-requests |  |  | ✔ |  |  |
-| POST /api/blood-requests/{id}/rematch | ✔ | ✔ |  |  |  |
-| POST /api/blood-requests/{id}/reservations/confirm |  | ✔ |  |  |  |
-| POST /api/deliveries/{id}/courier/accept |  |  |  | ✔ |  |
-| POST /api/deliveries/{id}/hospital/receive |  |  | ✔ |  |  |
-| GET /api/escalations | ✔ | ✔ |  |  |  |
-| GET /api/audit | ✔ |  |  |  |  |
-| GET /health |  |  |  |  | ✔ |
+| **Аутентификация (§1)** | | | | | |
+| POST /api/auth/login | ✔ |  |  |  |  |
+| POST /api/auth/refresh | ✔ |  |  |  |  |
+| POST /api/auth/logout |  | ✔ | ✔ | ✔ | ✔ |
+| **Справочники (§2)** | | | | | |
+| GET /api/reference/roles |  | ✔ |  |  |  |
+| GET /api/reference/compatibility |  | ✔ | ✔ | ✔ | ✔ |
+| GET /api/reference/sla |  | ✔ | ✔ |  |  |
+| **Больницы (§3)** | | | | | |
+| GET /api/hospitals |  | ✔ | ✔ | ✔ | ✔ |
+| POST /api/hospitals |  | ✔ |  |  |  |
+| PATCH /api/hospitals/{id} |  | ✔ |  |  |  |
+| DELETE /api/hospitals/{id} |  | ✔ |  |  |  |
+| **Банки крови (§4)** | | | | | |
+| GET /api/blood-banks |  | ✔ | ✔ | ✔ |  |
+| POST /api/blood-banks |  | ✔ |  |  |  |
+| PATCH /api/blood-banks/{id} |  | ✔ |  |  |  |
+| DELETE /api/blood-banks/{id} |  | ✔ |  |  |  |
+| GET /api/blood-banks/{id}/units |  | ✔ | ✔ |  |  |
+| POST /api/blood-banks/{id}/units |  | ✔ | ✔ |  |  |
+| **Доноры (§5)** | | | | | |
+| GET /api/donors |  | ✔ | ✔ |  |  |
+| POST /api/donors |  | ✔ | ✔ |  |  |
+| GET /api/donors/{id} |  | ✔ | ✔ |  |  |
+| **UC-01 Запросы (§6)** | | | | | |
+| POST /api/blood-requests |  |  |  | ✔ |  |
+| GET /api/blood-requests |  | ✔ | ✔ | ✔ |  |
+| GET /api/blood-requests/{id} |  | ✔ | ✔ | ✔ |  |
+| POST /api/blood-requests/{id}/cancel |  | ✔ |  | ✔ |  |
+| **UC-02 Подбор (§7)** | | | | | |
+| POST /api/blood-requests/{id}/rematch |  | ✔ | ✔ |  |  |
+| GET /api/blood-requests/{id}/candidates |  |  | ✔ |  |  |
+| **UC-03 Доставка (§8)** | | | | | |
+| POST /api/blood-requests/{id}/reservations/confirm |  |  | ✔ |  |  |
+| POST /api/deliveries/{id}/assign-courier |  |  | ✔ |  |  |
+| POST /api/deliveries/{id}/courier/accept |  |  |  |  | ✔ |
+| POST /api/deliveries/{id}/courier/deliver |  |  |  |  | ✔ |
+| POST /api/deliveries/{id}/hospital/receive |  |  |  | ✔ |  |
+| POST /api/deliveries/{id}/courier/fail |  |  |  |  | ✔ |
+| **UC-04 Уведомления (§9)** | | | | | |
+| GET /api/notifications |  | ✔ | ✔ | ✔ | ✔ |
+| PATCH /api/notifications/{id}/read |  | ✔ | ✔ | ✔ | ✔ |
+| POST /api/users/me/telegram/link |  | ✔ | ✔ | ✔ | ✔ |
+| POST /api/telegram/webhook | ✔ |  |  |  |  |
+| **UC-05 Эскалация (§10)** | | | | | |
+| GET /api/escalations |  | ✔ | ✔ |  |  |
+| POST /api/escalations/check |  | ✔ |  |  |  |
+| **Пользователи (§11)** | | | | | |
+| GET /api/users |  | ✔ |  |  |  |
+| POST /api/users |  | ✔ |  |  |  |
+| PATCH /api/users/{id} |  | ✔ |  |  |  |
+| POST /api/users/{id}/reset-password |  | ✔ |  |  |  |
+| **Аудит (§12)** | | | | | |
+| GET /api/audit |  | ✔ |  |  |  |
+| **Дашборд (§13)** | | | | | |
+| GET /api/dashboard/summary |  | ✔ | ✔ |  |  |
+| GET /api/dashboard/requests-over-time |  | ✔ | ✔ |  |  |
+| **Служебные (§14)** | | | | | |
+| GET /health | ✔ |  |  |  |  |
+| GET /api/version | ✔ |  |  |  |  |
+
+### Примечания к матрице
+
+1. **Doctor** видит только запросы своей больницы (`HospitalId` из токена). Проверка — на уровне сервиса, не только роли.
+2. **Dispatcher** видит только данные своего банка (`BloodBankId` из токена).
+3. **Courier** не имеет доступа к общим спискам — только к своим доставкам через отдельный фильтр `?assignedToMe=true`.
+4. **POST /api/auth/logout** требует валидный access-токен, чтобы идентифицировать, чей refresh отзывается.
+5. **Telegram webhook** — публичный, но защищён секретным заголовком `X-Telegram-Bot-Api-Secret-Token`.
 
 ---
 
