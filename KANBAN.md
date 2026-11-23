@@ -4,12 +4,14 @@
 
 **Легенда:** 👤 владелец · 🏃 sprint · 🔗 ссылка на PR/коммит
 
-**Сводка на 2026-11-22:**
+**Сводка на 2026-11-23:**
 - Sprint 0 — закрыт (M0 / Checkpoint 2 достигнут)
 - Sprint 1 — почти закрыт: домен, БД, seed, JWT — готовы; CRUD справочников и фронтенд — в работе
-- Sprint 2 — backend-часть закрыта: UC-01 и UC-02 работают end-to-end (создание запроса + автоподбор с резервациями)
-- Backend: 9 сущностей из 13 в ERD реализованы в коде (добавлена `BloodUnitReservation`); остальные (`Courier`, `Delivery`, `Notification`, `AuditLog`) — Sprint 3
-- Следующий шаг: UC-03 (назначение и доставка единиц крови)
+- Sprint 2 — backend-часть закрыта: UC-01 и UC-02 работают end-to-end
+- Sprint 3 — backend в работе: UC-03 почти закрыт (§8.1–§8.6 реализованы, остался §8.5 hospital/receive)
+- Backend: 11 сущностей из 13 в ERD реализованы в коде (добавлены `Courier`, `Delivery`); остальные (`Notification`, `AuditLog`) — Sprint 4
+- Добавлены вне ERD: `POST /api/blood-units/{id}/release`, `POST /api/blood-units/{id}/discard` + состояние `BloodUnit.OnHold` (обоснование — безопасность при неудачной доставке)
+- Следующий шаг: §8.5 hospital/receive → закрытие UC-03 → Sprint 4 (UC-04, UC-05, аудит)
 
 ## Sprint 0 — Подготовка (M0 = Checkpoint 2) ✅
 
@@ -61,9 +63,26 @@
 | Форма создания запроса (UI) | Жаухари Сами | Todo | 2 | — |
 | Экран «Запрос детально» с резервациями (UI) | Жаухари Сами | Todo | 2 | — |
 | Sequence-диаграммы UC-01, UC-02 (Mermaid) | Гурра Язан | Todo | 2 | — |
-## Sprint 3 — Доставка и уведомления (M3)
+## Sprint 3 — Доставка и уведомления (M3) 🚧
 
-*(заполняется по мере приближения)*
+| Задача | Владелец | Статус | Sprint | Ссылка |
+|---|---|---|---|---|
+| Сущности `Courier` и `Delivery` + миграция | Альабуд Иван | Done | 3 | `2c45dfb` |
+| Репозитории `ICourierRepository`, `IDeliveryRepository` | Альабуд Иван | Done | 3 | `0a503ce` |
+| Seed: тестовые пользователи Dispatcher и Courier | Альабуд Иван | Done | 3 | `6766e93` |
+| §8.2 assign-courier | Альабуд Иван | Done | 3 | `2b23c82` |
+| §8.3 courier/accept + каскад BloodUnit → InTransit | Альабуд Иван | Done | 3 | `5061053` |
+| §8.4 courier/deliver | Альабуд Иван | Done | 3 | `80f94ab` |
+| §8.6 courier/fail + карантин `OnHold` | Альабуд Иван | Done | 3 | `80f94ab` |
+| §4.3 release + §4.4 discard (вне ERD, безопасность) | Альабуд Иван | Done | 3 | `1c7dd3d` |
+| §8.5 hospital/receive + пересчёт `fulfilledUnits` | Альабуд Иван | Todo | 3 | — |
+| Сущность `Notification` + модель | Альабуд Иван | Todo | 3 | — |
+| Отправка email (MailKit + MailHog) | Альабуд Иван | Todo | 3 | — |
+| Telegram Bot: webhook, привязка chatId | Альабуд Иван | Todo | 3 | — |
+| Диспетчер: подтверждение резерваций, назначение курьера (UI) | Жаухари Сами | Todo | 3 | — |
+| Курьер: список заданий, статусы (UI) | Жаухари Сами | Todo | 3 | — |
+| Экран «Уведомления» (UI) | Жаухари Сами | Todo | 3 | — |
+| Sequence-диаграммы UC-03, UC-04 (Mermaid) | Гурра Язан | Todo | 3 | — |
 
 ## Sprint 4 — Эскалация, аналитика, полировка (M4 = Checkpoint 3)
 
