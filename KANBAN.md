@@ -4,14 +4,14 @@
 
 **Легенда:** 👤 владелец · 🏃 sprint · 🔗 ссылка на PR/коммит
 
-**Сводка на 2026-11-23:**
+**Сводка на 2026-12-09:**
 - Sprint 0 — закрыт (M0 / Checkpoint 2 достигнут)
 - Sprint 1 — почти закрыт: домен, БД, seed, JWT — готовы; CRUD справочников и фронтенд — в работе
 - Sprint 2 — backend-часть закрыта: UC-01 и UC-02 работают end-to-end
-- Sprint 3 — backend в работе: UC-03 почти закрыт (§8.1–§8.6 реализованы, остался §8.5 hospital/receive)
-- Backend: 11 сущностей из 13 в ERD реализованы в коде (добавлены `Courier`, `Delivery`); остальные (`Notification`, `AuditLog`) — Sprint 4
-- Добавлены вне ERD: `POST /api/blood-units/{id}/release`, `POST /api/blood-units/{id}/discard` + состояние `BloodUnit.OnHold` (обоснование — безопасность при неудачной доставке)
-- Следующий шаг: §8.5 hospital/receive → закрытие UC-03 → Sprint 4 (UC-04, UC-05, аудит)
+- Sprint 3 — backend полностью закрыт: UC-03 (§8.1–§8.6 + §4.3/§4.4), UC-05 эскалация, AuditLog
+- Backend: 12 сущностей из 13 в ERD реализованы в коде (добавлен `AuditLog`); остался `Notification` (UC-04)
+- Фоновый сервис эскалации (5 мин), аудит пишется из 9 handlers, `GET /api/audit` с фильтрами
+- Следующий шаг: UC-04 Notifications → закрытие всех 5 UC → Sprint 4 (dashboard, тесты, полировка)
 
 ## Sprint 0 — Подготовка (M0 = Checkpoint 2) ✅
 
@@ -63,7 +63,7 @@
 | Форма создания запроса (UI) | Жаухари Сами | Todo | 2 | — |
 | Экран «Запрос детально» с резервациями (UI) | Жаухари Сами | Todo | 2 | — |
 | Sequence-диаграммы UC-01, UC-02 (Mermaid) | Гурра Язан | Todo | 2 | — |
-## Sprint 3 — Доставка и уведомления (M3) 🚧
+## Sprint 3 — Доставка, эскалация, аудит (M3) ✅
 
 | Задача | Владелец | Статус | Sprint | Ссылка |
 |---|---|---|---|---|
@@ -75,7 +75,12 @@
 | §8.4 courier/deliver | Альабуд Иван | Done | 3 | `80f94ab` |
 | §8.6 courier/fail + карантин `OnHold` | Альабуд Иван | Done | 3 | `80f94ab` |
 | §4.3 release + §4.4 discard (вне ERD, безопасность) | Альабуд Иван | Done | 3 | `1c7dd3d` |
-| §8.5 hospital/receive + пересчёт `fulfilledUnits` | Альабуд Иван | Todo | 3 | — |
+| §8.5 hospital/receive + пересчёт `fulfilledUnits` | Альабуд Иван | Done | 3 | `54f8579` |
+| UC-05 эскалация: фон. сервис + 2 эндпоинта | Альабуд Иван | Done | 3 | `87d3a6e` |
+| AuditLog: сущность + миграция | Альабуд Иван | Done | 3 | `bb257d0` |
+| IAuditService + репозиторий | Альабуд Иван | Done | 3 | `171a16f` |
+| Аудит в 9 handlers (C1 + C2) | Альабуд Иван | Done | 3 | `e2950c3`, `72be4cc` |
+| GET /api/audit + фильтры | Альабуд Иван | Done | 3 | `f19fc4b` |
 | Сущность `Notification` + модель | Альабуд Иван | Todo | 3 | — |
 | Отправка email (MailKit + MailHog) | Альабуд Иван | Todo | 3 | — |
 | Telegram Bot: webhook, привязка chatId | Альабуд Иван | Todo | 3 | — |
