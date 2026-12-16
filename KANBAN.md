@@ -4,14 +4,14 @@
 
 **Легенда:** 👤 владелец · 🏃 sprint · 🔗 ссылка на PR/коммит
 
-**Сводка на 2026-12-09:**
-- Sprint 0 — закрыт (M0 / Checkpoint 2 достигнут)
-- Sprint 1 — почти закрыт: домен, БД, seed, JWT — готовы; CRUD справочников и фронтенд — в работе
-- Sprint 2 — backend-часть закрыта: UC-01 и UC-02 работают end-to-end
-- Sprint 3 — backend полностью закрыт: UC-03 (§8.1–§8.6 + §4.3/§4.4), UC-05 эскалация, AuditLog
-- Backend: 12 сущностей из 13 в ERD реализованы в коде (добавлен `AuditLog`); остался `Notification` (UC-04)
-- Фоновый сервис эскалации (5 мин), аудит пишется из 9 handlers, `GET /api/audit` с фильтрами
-- Следующий шаг: UC-04 Notifications → закрытие всех 5 UC → Sprint 4 (dashboard, тесты, полировка)
+**Сводка на 2026-12-16:**
+- Sprint 0 ✅ (M0 / Checkpoint 2)
+- Sprint 1 ✅ (домен, БД, seed, JWT; CRUD справочников — Sprint 4)
+- Sprint 2 ✅ (UC-01, UC-02)
+- Sprint 3 ✅ (UC-03, UC-05, AuditLog)
+- Sprint 4 🚧 (UC-04 закрыт, осталось: dashboard, CRUD endpoints, tests, polish)
+- **Все 5 UC работают end-to-end. 13/13 сущностей ERD реализованы.**
+- Следующий шаг: Sprint 4 — Dashboard (§13), query endpoints (§6.2–§6.4), формальные тесты, полировка
 
 ## Sprint 0 — Подготовка (M0 = Checkpoint 2) ✅
 
@@ -90,5 +90,19 @@
 | Sequence-диаграммы UC-03, UC-04 (Mermaid) | Гурра Язан | Todo | 3 | — |
 
 ## Sprint 4 — Эскалация, аналитика, полировка (M4 = Checkpoint 3)
-
+| UC-04 Notifications: сущность + сервисы | Альабуд Иван | Done | 4 | `21baf31`, `076f480` |
+| MailHog + MailKit email sender | Альабуд Иван | Done | 4 | `43c8d1f` |
+| Фоновый диспетчер уведомлений (30 сек) | Альабуд Иван | Done | 4 | `d2c1b8f`, `43c8d1f` |
+| Хуки в 4 handlers (escalation, assign, fail, receive) | Альабуд Иван | Done | 4 | `2c65259`, `3531a34` |
+| GET /api/notifications + PATCH /read | Альабуд Иван | Done | 4 | `c3e37fd` |
+| RealTelegramSender + config switch | Альабуд Иван | Done | 4 | `7bf5fc4` |
+| Telegram link + webhook endpoints | Альабуд Иван | Done | 4 | `c5cf248` |
+| Дашборд §13 | Альабуд Иван | Todo | 4 | — |
+| Query endpoints §6.2–§6.4 (list/get/cancel request) | Альабуд Иван | Todo | 4 | — |
+| CRUD §3 (Hospital), §4 (BloodBank), §5 (Donor), §4.2 (BloodUnit) | Альабуд Иван | Todo | 4 | — |
+| Формальные тесты (≥80% positive) | Альабуд Иван | Todo | 4 | — |
+| README + `dotnet tool restore` инструкция | Альабуд Иван | Todo | 4 | — |
+| Umbrella repo для docker-compose.yml + .env.example | Альабуд Иван | Todo | 4 | — |
+| Healthcheck fix (unhealthy из-за отсутствия wget) | Альабуд Иван | Todo | 4 | — |
+| Фронтенд: форма запроса, экран деталей, диспетчер, курьер, уведомления | Жаухари Сами | Todo | 4 | — |
 *(заполняется по мере приближения)*
