@@ -4,14 +4,16 @@
 
 **Легенда:** 👤 владелец · 🏃 sprint · 🔗 ссылка на PR/коммит
 
-**Сводка на 2026-12-16:**
+**Сводка на 2026-12-17:**
 - Sprint 0 ✅ (M0 / Checkpoint 2)
-- Sprint 1 ✅ (домен, БД, seed, JWT; CRUD справочников — Sprint 4)
+- Sprint 1 ✅ (домен, БД, seed, JWT)
 - Sprint 2 ✅ (UC-01, UC-02)
 - Sprint 3 ✅ (UC-03, UC-05, AuditLog)
-- Sprint 4 🚧 (UC-04 закрыт, осталось: dashboard, CRUD endpoints, tests, polish)
-- **Все 5 UC работают end-to-end. 13/13 сущностей ERD реализованы.**
-- Следующий шаг: Sprint 4 — Dashboard (§13), query endpoints (§6.2–§6.4), формальные тесты, полировка
+- Sprint 4 ✅ (UC-04, Dashboard, Query endpoints, CRUD, Auth refresh/logout, 162 теста, Polish)
+- **Backend полностью готов. Все 5 UC + все эндпоинты контракта.**
+- **162 теста: 133 domain + 29 handler**
+- **Umbrella repo + README + NuGet.Config + healthcheck fix**
+- Следующий шаг: Frontend (React SPA на базе готового API)
 
 ## Sprint 0 — Подготовка (M0 = Checkpoint 2) ✅
 
@@ -89,7 +91,7 @@
 | Экран «Уведомления» (UI) | Жаухари Сами | Todo | 3 | — |
 | Sequence-диаграммы UC-03, UC-04 (Mermaid) | Гурра Язан | Todo | 3 | — |
 
-## Sprint 4 — Эскалация, аналитика, полировка (M4 = Checkpoint 3)
+## Sprint 4 — Эскалация, аналитика, полировка (M4 = Checkpoint 3) ✅
 | UC-04 Notifications: сущность + сервисы | Альабуд Иван | Done | 4 | `21baf31`, `076f480` |
 | MailHog + MailKit email sender | Альабуд Иван | Done | 4 | `43c8d1f` |
 | Фоновый диспетчер уведомлений (30 сек) | Альабуд Иван | Done | 4 | `d2c1b8f`, `43c8d1f` |
@@ -97,12 +99,11 @@
 | GET /api/notifications + PATCH /read | Альабуд Иван | Done | 4 | `c3e37fd` |
 | RealTelegramSender + config switch | Альабуд Иван | Done | 4 | `7bf5fc4` |
 | Telegram link + webhook endpoints | Альабуд Иван | Done | 4 | `c5cf248` |
-| Дашборд §13 | Альабуд Иван | Todo | 4 | — |
-| Query endpoints §6.2–§6.4 (list/get/cancel request) | Альабуд Иван | Todo | 4 | — |
-| CRUD §3 (Hospital), §4 (BloodBank), §5 (Donor), §4.2 (BloodUnit) | Альабуд Иван | Todo | 4 | — |
-| Формальные тесты (≥80% positive) | Альабуд Иван | Todo | 4 | — |
-| README + `dotnet tool restore` инструкция | Альабуд Иван | Todo | 4 | — |
-| Umbrella repo для docker-compose.yml + .env.example | Альабуд Иван | Todo | 4 | — |
-| Healthcheck fix (unhealthy из-за отсутствия wget) | Альабуд Иван | Todo | 4 | — |
-| Фронтенд: форма запроса, экран деталей, диспетчер, курьер, уведомления | Жаухари Сами | Todo | 4 | — |
+| Дашборд §13 | Альабуд Иван | Done | 4 | `fb34d13`, `0a25bdb`, `976b63f` |
+| Query endpoints §6.2–§6.4 | Альабуд Иван | Done | 4 | `e29ae11`, `664bd45`, `92d4a58` |
+| CRUD §3 (Hospital), §4 (BloodBank) | Альабуд Иван | Done | 4 | `7634f34`, `71167d2`, `1b58076` |
+| CRUD §5 (Donor), §4.2 (BloodUnit) | Альабуд Иван | Done | 4 | `ada5e31`, `7d4dd8b`, `e55ff37`, `c14399d` |
+| Auth: refresh token + logout | Альабуд Иван | Done | 4 | `91a856b`, `bd0bf64` |
+| Формальные тесты (162) | Альабуд Иван | Done | 4 | `10c0dfd`, `7ee928a`, `0028d11`, `21c9309`, `e4ccc6d`, `8a2717b`, `82cc8c9`, `3a95537` |
+| README + Umbrella repo + NuGet.Config + healthcheck | Альабуд Иван | Done | 4 | `099be57`, `b1367e2` |
 *(заполняется по мере приближения)*
