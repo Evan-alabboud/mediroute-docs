@@ -4,16 +4,19 @@
 
 **Легенда:** 👤 владелец · 🏃 sprint · 🔗 ссылка на PR/коммит
 
-**Сводка на 2026-12-17:**
+**Сводка на 2026-12-20:**
 - Sprint 0 ✅ (M0 / Checkpoint 2)
 - Sprint 1 ✅ (домен, БД, seed, JWT)
 - Sprint 2 ✅ (UC-01, UC-02)
 - Sprint 3 ✅ (UC-03, UC-05, AuditLog)
-- Sprint 4 ✅ (UC-04, Dashboard, Query endpoints, CRUD, Auth refresh/logout, 162 теста, Polish)
-- **Backend полностью готов. Все 5 UC + все эндпоинты контракта.**
-- **162 теста: 133 domain + 29 handler**
+- Sprint 4 ✅ (UC-04, Dashboard, Query endpoints, CRUD, Auth refresh/logout, 162 теста)
+- **Backend полностью готов. 162 теста: 133 domain + 29 handler.**
+- **Frontend полностью готов.** React 19 + TS + Vite + Mantine 9 + React Query + Recharts
+- **Все 4 роли работают в UI: Doctor, Dispatcher, Courier, Admin**
+- **E2E в UI:** создать запрос → подобрать → подтвердить → доставить → принять → Fulfilled
+- **Admin pages:** больницы, банки, доноры, аудит; Dashboard с графиками; Notifications с unread badge
 - **Umbrella repo + README + NuGet.Config + healthcheck fix**
-- Следующий шаг: Frontend (React SPA на базе готового API)
+- Следующий шаг: CP3 defense (presentation + demo)
 
 ## Sprint 0 — Подготовка (M0 = Checkpoint 2) ✅
 
@@ -43,11 +46,11 @@
 | CRUD: Hospital | Альабуд Иван | Todo | 1 | — |
 | CRUD: BloodBank | Альабуд Иван | Todo | 1 | — |
 | CRUD: Donor | Альабуд Иван | Todo | 1 | — |
-| Страница логина | Жаухари Сами | Todo | 1 | — |
-| Axios-клиент + interceptor JWT | Жаухари Сами | Todo | 1 | — |
-| UI: список больниц | Жаухари Сами | Todo | 1 | — |
-| UI: список банков | Жаухари Сами | Todo | 1 | — |
-| UI: список доноров | Жаухари Сами | Todo | 1 | — |
+| Страница логина | Жаухари Сами | Done | 4 | `f8fc2f6` |
+| Axios-клиент + interceptor JWT | Жаухари Сами | Done | 4 | `f8fc2f6` |
+| UI: список больниц | Жаухари Сами | Done | 4 | `a14cca8` |
+| UI: список банков | Жаухари Сами | Done | 4 | `a14cca8` |
+| UI: список доноров | Жаухари Сами | Done | 4 | `a14cca8` |
 | Тест-кейсы для UC-01…UC-05 | Гурра Язан | Todo | 1 | — |
 
 ## Sprint 2 — Ядро бизнес-логики (M2) ✅ (backend-часть)
@@ -62,8 +65,8 @@
 | `POST /api/blood-requests/{id}/rematch` (§7.1) | Альабуд Иван | Todo | 2 | — |
 | `GET /api/blood-requests/{id}/candidates` (§7.2) | Альабуд Иван | Todo | 2 | — |
 | `BloodUnit`: регистрация, срок годности по `Component`, статус-машина (CRUD §4.2) | Альабуд Иван | Todo | 2 | — |
-| Форма создания запроса (UI) | Жаухари Сами | Todo | 2 | — |
-| Экран «Запрос детально» с резервациями (UI) | Жаухари Сами | Todo | 2 | — |
+| Форма создания запроса (UI) | Жаухари Сами | Done | 4 | `3fad36e` |
+| Экран «Запрос детально» с резервациями (UI) | Жаухари Сами | Done | 4 | `3fad36e` |
 | Sequence-диаграммы UC-01, UC-02 (Mermaid) | Гурра Язан | Todo | 2 | — |
 ## Sprint 3 — Доставка, эскалация, аудит (M3) ✅
 
@@ -86,9 +89,9 @@
 | Сущность `Notification` + модель | Альабуд Иван | Todo | 3 | — |
 | Отправка email (MailKit + MailHog) | Альабуд Иван | Todo | 3 | — |
 | Telegram Bot: webhook, привязка chatId | Альабуд Иван | Todo | 3 | — |
-| Диспетчер: подтверждение резерваций, назначение курьера (UI) | Жаухари Сами | Todo | 3 | — |
-| Курьер: список заданий, статусы (UI) | Жаухари Сами | Todo | 3 | — |
-| Экран «Уведомления» (UI) | Жаухари Сами | Todo | 3 | — |
+| Диспетчер: подтверждение резерваций, назначение курьера (UI) | Жаухари Сами | Done | 4 | `92e3444` |
+| Курьер: список заданий, статусы (UI) | Жаухари Сами | Done | 4 | `3d45542` |
+| Экран «Уведомления» (UI) | Жаухари Сами | Done | 4 | `6145f8b` |
 | Sequence-диаграммы UC-03, UC-04 (Mermaid) | Гурра Язан | Todo | 3 | — |
 
 ## Sprint 4 — Эскалация, аналитика, полировка (M4 = Checkpoint 3) ✅
@@ -106,4 +109,15 @@
 | Auth: refresh token + logout | Альабуд Иван | Done | 4 | `91a856b`, `bd0bf64` |
 | Формальные тесты (162) | Альабуд Иван | Done | 4 | `10c0dfd`, `7ee928a`, `0028d11`, `21c9309`, `e4ccc6d`, `8a2717b`, `82cc8c9`, `3a95537` |
 | README + Umbrella repo + NuGet.Config + healthcheck | Альабуд Иван | Done | 4 | `099be57`, `b1367e2` |
+| Frontend Session 1: foundation (auth, layout, login, router) | Жаухари Сами | Done | 4 | `f8fc2f6` |
+| Frontend Session 2: doctor flow (create, list, detail, cancel) | Жаухари Сами | Done | 4 | `3fad36e` |
+| Frontend Session 3: dispatcher flow (list, confirm, assign courier) | Жаухари Сами | Done | 4 | `92e3444` |
+| Frontend Session 4: courier flow (my deliveries, accept, deliver, fail) | Жаухари Сами | Done | 4 | `3d45542` |
+| Frontend Session 5: notifications inbox, hospital receive, escalations | Жаухари Сами | Done | 4 | `6145f8b` |
+| Frontend Session 6a: dashboard (cards, chart, stock bars) | Жаухари Сами | Done | 4 | `5435c9c` |
+| Frontend Session 6b: admin pages (hospitals, blood banks, donors, audit) | Жаухари Сами | Done | 4 | `a14cca8` |
+| Frontend polish: Table.ScrollContainer (overflow fix) | Жаухари Сами | Done | 4 | `d1f09f9` |
+| Frontend polish: unread notifications badge в сайдбаре | Жаухари Сами | Done | 4 | `a9fe0de` |
+| Backend: GET /api/couriers (gap закрыт) | Альабуд Иван | Done | 4 | `9d77d3d` |
+| Backend: GET /api/deliveries/mine (gap закрыт) | Альабуд Иван | Done | 4 | `71b8d22` |
 *(заполняется по мере приближения)*
